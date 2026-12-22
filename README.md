@@ -6,7 +6,6 @@
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![aiogram](https://img.shields.io/badge/aiogram-3.34-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://github.com/aiogram/aiogram)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge)]()
 
 </div>
@@ -19,17 +18,51 @@ Telegram-бот, построенный на **aiogram 3.x** — совреме�
 
 ## 🛠️ Стек технологий
 
-### Основные технологии
+### 🐍 Python
 
-| Технология | Версия | Назначение | Ссылка |
-|------------|--------|------------|--------|
-| **Python** | 3.11+ | Язык разработки | [python.org](https://www.python.org/) |
-| **aiogram** | 3.34.0 | Асинхронный фреймворк для Telegram Bot API | [github.com/aiogram/aiogram](https://github.com/aiogram/aiogram) |
-| **asyncio** | stdlib | Асинхронный runtime | [docs.python.org](https://docs.python.org/3/library/asyncio.html) |
-| **aiohttp** | 3.x | HTTP-клиент для запросов к API | [docs.aiohttp.org](https://docs.aiohttp.org/) |
-| **Pydantic** | v2 | Валидация данных и модели | [docs.pydantic.dev](https://docs.pydantic.dev/) |
+| Параметр | Значение |
+|----------|----------|
+| **Версия** | 3.11+ |
+| **Тип** | Язык программирования общего назначения |
+| **Парадигма** | Мультипарадигменный (ООП, функциональный, процедурный) |
+| **Runtime** | CPython |
+| **Пакетный менеджер** | uv / pip |
+| **Сайт** | [python.org](https://www.python.org/) |
+| **Документация** | [docs.python.org](https://docs.python.org/3/) |
 
-### Опциональные модули aiogram
+**Ключевые возможности Python:**
+
+- ✅ Простой и читаемый синтаксис
+- ✅ Богатая стандартная библиотека (`asyncio`, `typing`, `dataclasses`, `pathlib`)
+- ✅ Аннотации типов (PEP 484) и статическая проверка через `mypy`
+- ✅ Асинхронное программирование на `asyncio`
+- ✅ Кроссплатформенность (Windows, Linux, macOS)
+- ✅ Огромная экосистема пакетов на PyPI
+- ✅ Поддержка виртуальных окружений (`venv`, `uv`)
+
+### 🤖 aiogram
+
+| Параметр | Значение |
+|----------|----------|
+| **Версия** | 3.34.0 |
+| **Тип** | Асинхронный фреймворк для Telegram Bot API |
+| **Архитектура** | asyncio + aiohttp |
+| **Bot API** | 10.5 |
+| **Репозиторий** | [github.com/aiogram/aiogram](https://github.com/aiogram/aiogram) |
+| **Документация** | [docs.aiogram.dev](https://docs.aiogram.dev/) |
+
+**Ключевые возможности aiogram:**
+
+- ✅ Полностью асинхронная архитектура на `asyncio`
+- ✅ Роутеры событий (Blueprints) для модульной организации кода
+- ✅ Встроенный конечный автомат (FSM)
+- ✅ Magic-фильтры для маршрутизации
+- ✅ Middleware для входящих и исходящих запросов
+- ✅ Поддержка вебхуков и Polling
+- ✅ Интеграция i18n/l10n
+- ✅ Автогенерация кода под новые версии Bot API
+
+### 📦 Опциональные модули aiogram
 
 | Модуль | Установка | Назначение |
 |--------|-----------|------------|
@@ -41,7 +74,7 @@ Telegram-бот, построенный на **aiogram 3.x** — совреме�
 | `cli` | `aiogram[cli]` | CLI для генерации кода (butcher) |
 | `signature` | `aiogram[signature]` | Криптографическая проверка подписей |
 
-### Инструменты разработки
+### 🧰 Инструменты разработки
 
 | Инструмент | Назначение |
 |------------|------------|
@@ -49,20 +82,6 @@ Telegram-бот, построенный на **aiogram 3.x** — совреме�
 | **ruff** | Линтер и форматтер кода |
 | **mypy** | Статическая проверка типов |
 | **pytest** | Тестирование (с `pytest-asyncio`) |
-| **Sphinx** | Генерация документации |
-
-## ✨ Возможности aiogram
-
-- ✅ Полностью асинхронная архитектура на `asyncio` [citation:5][citation:14]
-- ✅ Аннотации типов (PEP 484), совместимость с `mypy` [citation:5][citation:14]
-- ✅ Роутеры событий (Blueprints) для модульной организации [citation:5][citation:14]
-- ✅ Встроенный конечный автомат (FSM) [citation:5][citation:14]
-- ✅ Мощные magic-фильтры для маршрутизации [citation:5][citation:14]
-- ✅ Middleware для входящих обновлений и исходящих запросов [citation:5][citation:14]
-- ✅ Поддержка вебхуков и Polling [citation:5]
-- ✅ Интеграция i18n/l10n (GNU Gettext / Fluent) [citation:5][citation:14]
-- ✅ Поддержка Bot API 10.5 (актуальная версия) [citation:3][citation:14]
-- ✅ Автогенерация кода интеграции с Bot API [citation:5][citation:14]
 
 ## 📦 Установка
 
