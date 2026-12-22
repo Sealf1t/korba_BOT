@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🤖 Telegram Bot Project
+# 🎙️ Vocal Studio Bot
 
-**Асинхронный Telegram-бот на aiogram 3.x с модульной архитектурой**
+**Telegram-бот для студии звукозаписи: каталог услуг, приём заявок и переписка с менеджером**
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![aiogram](https://img.shields.io/badge/aiogram-3.34-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://github.com/aiogram/aiogram)
@@ -14,7 +14,7 @@
 
 ## 📋 О проекте
 
-Telegram-бот, построенный на **aiogram 3.x** — современном полностью асинхронном фреймворке для Telegram Bot API. Проект использует модульную архитектуру с роутерами, FSM для управления состояниями и middleware для обработки запросов.
+Бот для студии звукозаписи. Клиент открывает **каталог услуг** (запись вокала, сведение, создание битов, акустические панели), выбирает категорию и оформляет **заявку**. Заявка пересылается в **тему группы менеджеров**, а ответ менеджера через команду `/say` уходит клиенту в личку. Дальнейшая переписка клиента тоже транслируется в группу — диалог не обрывается после первой заявки.
 
 ## 🛠️ Стек технологий
 
@@ -30,15 +30,16 @@ Telegram-бот, построенный на **aiogram 3.x** — совреме�
 | **Сайт** | [python.org](https://www.python.org/) |
 | **Документация** | [docs.python.org](https://docs.python.org/3/) |
 
-**Ключевые возможности Python:**
+**Что из Python реально используется в проекте:**
 
-- ✅ Простой и читаемый синтаксис
-- ✅ Богатая стандартная библиотека (`asyncio`, `typing`, `dataclasses`, `pathlib`)
-- ✅ Аннотации типов (PEP 484) и статическая проверка через `mypy`
-- ✅ Асинхронное программирование на `asyncio`
-- ✅ Кроссплатформенность (Windows, Linux, macOS)
-- ✅ Огромная экосистема пакетов на PyPI
-- ✅ Поддержка виртуальных окружений (`venv`, `uv`)
+- ✅ **Аннотации типов** (`types.Message | types.CallbackQuery`, `dict`, `int | None`) — сигнатуры хендлеров и функций работы с mapping
+- ✅ **`asyncio`** — весь бот асинхронный: `async def` хендлеры, `await message.answer(...)`, `asyncio.Lock` для защиты `order_mapping.json` от гонок
+- ✅ **`isinstance`** — проверка типа `update` в каталоге (Message vs CallbackQuery)
+- ✅ **`str.partition`** — разбор команды `/say текст` на команду и текст ответа
+- ✅ **`json` + `os`** — файловое хранилище связки «сообщение в группе → id клиента»
+- ✅ **`try/except`** — обработка ошибок отправки ответа клиенту (`send_message` может упасть, если клиент заблокировал бота)
+- ✅ **`getenv`** — чтение `BOT_TOKEN`, `GROUP_CHAT_ID`, `ORDERS_TOPIC_ID` из окружения
+- ✅ **f-строки** — формирование текста заявки и заголовков для группы
 
 ### 🤖 aiogram
 
@@ -51,28 +52,27 @@ Telegram-бот, построенный на **aiogram 3.x** — совреме�
 | **Репозиторий** | [github.com/aiogram/aiogram](https://github.com/aiogram/aiogram) |
 | **Документация** | [docs.aiogram.dev](https://docs.aiogram.dev/) |
 
-**Ключевые возможности aiogram:**
+**Что из aiogram реально используется в проекте:**
 
-- ✅ Полностью асинхронная архитектура на `asyncio`
-- ✅ Роутеры событий (Blueprints) для модульной организации кода
-- ✅ Встроенный конечный автомат (FSM)
-- ✅ Magic-фильтры для маршрутизации
-- ✅ Middleware для входящих и исходящих запросов
-- ✅ Поддержка вебхуков и Polling
-- ✅ Интеграция i18n/l10n
-- ✅ Автогенерация кода под новые версии Bot API
+- ✅ **`Router`** — два роутера: `handlers/catalog.py` (каталог) и `handlers/feedback.py` (заявки и переписка)
+- ✅ **`F` (magic-фильтры)** — `F.text == "Каталог"`, `F.data == "catalog"`, `F.chat.type == "private"`, `F.chat.id == GROUP_CHAT_ID`, `~F.text.startswith("/")`
+- ✅ **`CallbackQuery` + `CallbackData`** — `CategoryCBData` для категорий каталога, `OrderCBData` для кнопки «Оформить заявку»
+- ✅ **`FSMContext` + `StatesGroup`** — `OrderStates.waiting_details`: бот ждёт от клиента детали заявки одним сообщением
+- ✅ **`Command`** — фильтр для `/say` в группе менеджеров
+- ✅ **`message.bot.send_message` / `copy_message`** — пересылка заявки в тему группы (`message_thread_id=ORDERS_TOPIC_ID`)
+- ✅ **`message.reply` / `message.reply_to_message`** — менеджер отвечает реплаем на сообщение бота, бот находит клиента по `message_id`
+- ✅ **`message.edit_text`** — навигация по каталогу: сообщение редактируется, а не шлётся новое
+- ✅ **`callback.answer()`** — снятие «часиков» с inline-кнопок
+- ✅ **`html.bold`** — форматирование имени клиента в приветствии
 
-### 📦 Опциональные модули aiogram
+### 📦 Модули aiogram
 
-| Модуль | Установка | Назначение |
-|--------|-----------|------------|
-| `fast` | `aiogram[fast]` | uvloop + aiodns для производительности |
-| `redis` | `aiogram[redis]` | Хранилище FSM на Redis |
-| `mongo` | `aiogram[mongo]` | Хранилище FSM на MongoDB |
-| `proxy` | `aiogram[proxy]` | Поддержка SOCKS-прокси |
-| `i18n` | `aiogram[i18n]` | Интернационализация (Babel) |
-| `cli` | `aiogram[cli]` | CLI для генерации кода (butcher) |
-| `signature` | `aiogram[signature]` | Криптографическая проверка подписей |
+| Модуль | Где используется |
+|--------|------------------|
+| `aiogram.fsm.context` | `FSMContext` — состояние ожидания деталей заявки |
+| `aiogram.fsm.state` | `State`, `StatesGroup` — описание состояния |
+| `aiogram.filters` | `Command` — фильтр `/say` |
+| `aiogram.types` | `Message`, `CallbackQuery` — типы апдейтов |
 
 ### 🧰 Инструменты разработки
 
@@ -80,22 +80,17 @@ Telegram-бот, построенный на **aiogram 3.x** — совреме�
 |------------|------------|
 | **uv** | Менеджер пакетов и виртуальных окружений |
 | **ruff** | Линтер и форматтер кода |
-| **mypy** | Статическая проверка типов |
+| **mypy** | Статическая проверка типов (аннотации уже есть) |
 | **pytest** | Тестирование (с `pytest-asyncio`) |
 
 ## 📦 Установка
 
 ```bash
-# Клонировать репозиторий
 git clone https://github.com/<your-username>/<repo-name>.git
 cd <repo-name>
 
-# Создать виртуальное окружение (рекомендуется uv)
 uv venv
 source .venv/bin/activate  # Linux/macOS
 # .venv\Scripts\activate   # Windows
 
-# Установить зависимости
 uv pip install -U aiogram
-# или с дополнительными модулями:
-uv pip install -U "aiogram[fast,redis,i18n]"
